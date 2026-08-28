@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Future Civil Engineer | Portfolio 2026</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cyberBlack: "#080808",
+            cyberBlue: "#0047FF",
+            cyberRed: "#FF003C",
+            cyberYellow: "#FFE600",
+            acid: "#B6FF00",
+            hotPink: "#FF3DF2",
+            cyan: "#00E5FF"
+          },
+          fontFamily: {
+            thai: ["Noto Sans Thai", "sans-serif"],
+            display: ["Space Grotesk", "sans-serif"],
+            cyber: ["Orbitron", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* =========================================================
+       GLOBAL STYLE
+    ========================================================= */
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    html {
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: #080808;
+      font-family: "Noto Sans Thai", sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: #B6FF00;
+      color: #000;
+    }
+
+    .font-display {
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    .font-cyber {
+      font-family: "Orbitron", sans-serif;
+    }
+
+    /* =========================================================
+       BACKGROUND GRID
+    ========================================================= */
+
+    .blueprint-grid {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(rgba(0, 71, 255, 0.10) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 71, 255, 0.10) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+
+    .blueprint-grid-dark {
+      background-color: #080808;
+      background-image:
+        linear-gradient(rgba(182, 255, 0, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(182, 255, 0, 0.12) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+
+    /* =========================================================
+       NOISE / SCANLINE EFFECT
+    ========================================================= */
+
+    .scanlines {
+      position: relative;
+    }
+
+    .scanlines::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.12;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0, 0, 0, 0.25) 4px
+      );
+    }
+
+    /* =========================================================
+       NAVBAR
+    ========================================================= */
+
+    .nav-link {
+      position: relative;
+      transition: 0.2s ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 4px;
+      background: #B6FF00;
+      transition: 0.2s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* =========================================================
+       GLITCH TEXT
+    ========================================================= */
+
+    .glitch {
+      position: relative;
+      display: inline-block;
+    }
+
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .glitch::before {
+      color: #FF003C;
+      transform: translate(4px, 0);
+      clip-path: inset(0 0 55% 0);
+      animation: glitchTop 2.5s infinite linear alternate-reverse;
+    }
+
+    .glitch::after {
+      color: #00E5FF;
+      transform: translate(-4px, 0);
+      clip-path: inset(55% 0 0 0);
+      animation: glitchBottom 2s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitchTop {
+      0%, 90% {
+        transform: translate(0);
+      }
+      92% {
+        transform: translate(8px, -2px);
+      }
+      95% {
+        transform: translate(-5px, 1px);
+      }
+      100% {
+        transform: translate(4px, 0);
+      }
+    }
+
+    @keyframes glitchBottom {
+      0%, 90% {
+        transform: translate(0);
+      }
+      93% {
+        transform: translate(-7px, 2px);
+      }
+      96% {
+        transform: translate(5px, -1px);
+      }
+      100% {
+        transform: translate(-4px, 0);
+      }
+    }
+
+    /* =========================================================
+       FLOATING ANIMATION
+    ========================================================= */
+
+    .float {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .float-slow {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+      }
+
+      50% {
+        transform: translateY(-12px) rotate(2deg);
+      }
+    }
+
+    /* =========================================================
+       MARQUEE
+    ========================================================= */
+
+    .marquee {
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 4px solid #000;
+      border-bottom: 4px solid #000;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 18s linear infinite;
+    }
+
+    @keyframes marquee {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-100%);
+      }
+    }
+
+    /* =========================================================
+       PROJECT CARDS
+    ========================================================= */
+
+    .project-card {
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translate(-7px, -7px);
+      box-shadow: 14px 14px 0 #000;
+    }
+
+    /* =========================================================
+       BUTTON
+    ========================================================= */
+
+    .cyber-btn {
+      border: 4px solid #000;
+      box-shadow: 7px 7px 0 #000;
+      transition: 0.15s ease;
+      font-weight: 900;
+    }
+
+    .cyber-btn:hover {
+      transform: translate(4px, 4px);
+      box-shadow: 3px 3px 0 #000;
+    }
+
+    .cyber-btn:active {
+      transform: translate(7px, 7px);
+      box-shadow: none;
+    }
+
+    /* =========================================================
+       STICKER
+    ========================================================= */
+
+    .sticker {
+      border: 4px solid #000;
+      box-shadow: 6px 6px 0 #000;
+      font-weight: 900;
+    }
+
+    /* =========================================================
+       TERMINAL
+    ========================================================= */
+
+    .terminal {
+      box-shadow: 12px 12px 0 #B6FF00;
+    }
+
+    .terminal-line {
+      min-height: 28px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      height: 18px;
+      background: #B6FF00;
+      vertical-align: middle;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    /* =========================================================
+       SCROLL REVEAL
+    ========================================================= */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================
+       SKILL BAR
+    ========================================================= */
+
+    .skill-progress {
+      width: 0;
+      transition: width 1.5s cubic-bezier(.17,.67,.35,1);
+    }
+
+    /* =========================================================
+       DECORATIVE ENGINEERING LINES
+    ========================================================= */
+
+    .dimension-line {
+      position: relative;
+    }
+
+    .dimension-line::before,
+    .dimension-line::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 25px;
+      height: 2px;
+      background: #000;
+    }
+
+    .dimension-line::before {
+      left: -35px;
+    }
+
+    .dimension-line::after {
+      right: -35px;
+    }
+
+    /* =========================================================
+       MOBILE
+    ========================================================= */
+
+    @media (max-width: 768px) {
+
+      .hero-title {
+        font-size: clamp(3.8rem, 19vw, 7rem);
+        line-height: 0.82;
+      }
+
+      .glitch::before,
+      .glitch::after {
+        transform: none;
+      }
+
+      .project-card:hover {
+        transform: translate(-3px, -3px);
+        box-shadow: 7px 7px 0 #000;
+      }
+
+      .terminal {
+        box-shadow: 7px 7px 0 #B6FF00;
+      }
+    }
+  </style>
+</head>
+
+
+<body>
+
+  <!-- =========================================================
+       HEADER / NAVBAR
+  ========================================================= -->
+
+  <header
+    id="navbar"
+    class="fixed top-0 left-0 right-0 z-50 bg-white border-b-4 border-black"
+  >
+    <div class="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#home" class="flex items-center gap-3">
+
+        <div
+          class="w-12 h-12 bg-cyberBlue border-4 border-black flex items-center justify-center font-cyber font-black text-white text-lg shadow-[5px_5px_0_#000]"
+        >
+          CE
+        </div>
+
+        <div class="hidden sm:block">
+          <div class="font-display font-black text-lg leading-none">
+            STUDENT_03
+          </div>
+
+          <div class="font-cyber text-[9px] tracking-widest">
+            CIVIL ENGINEERING
+          </div>
+        </div>
+
+      </a>
+
+
+      <!-- Desktop Menu -->
+      <nav class="hidden lg:flex items-center gap-7 font-display font-bold text-sm">
+
+        <a href="#home" class="nav-link">HOME</a>
+        <a href="#about" class="nav-link">ABOUT</a>
+        <a href="#skills" class="nav-link">SKILLS</a>
+        <a href="#projects" class="nav-link">PROJECTS</a>
+        <a href="#mission" class="nav-link">MISSION</a>
+        <a href="#contact" class="nav-link">CONTACT</a>
+
+        <span class="bg-acid border-2 border-black px-3 py-2 text-xs font-cyber">
+          ● ONLINE
+        </span>
+
+      </nav>
+
+
+      <!-- Mobile Button -->
+      <button
+        id="menuBtn"
+        aria-label="เปิดเมนู"
+        class="lg:hidden bg-cyberYellow border-4 border-black p-2 shadow-[4px_4px_0_#000]"
+      >
+        <span class="block w-6 h-1 bg-black mb-1"></span>
+        <span class="block w-6 h-1 bg-black mb-1"></span>
+        <span class="block w-6 h-1 bg-black"></span>
+      </button>
+
+    </div>
+
+
+    <!-- Mobile Menu -->
+    <div
+      id="mobileMenu"
+      class="hidden lg:hidden border-t-4 border-black bg-cyberBlack text-white"
+    >
+      <nav class="flex flex-col p-5 gap-4 font-display font-bold">
+
+        <a href="#home" class="mobile-link">HOME / หน้าแรก</a>
+        <a href="#about" class="mobile-link">ABOUT / เกี่ยวกับฉัน</a>
+        <a href="#skills" class="mobile-link">SKILLS / ทักษะ</a>
+        <a href="#projects" class="mobile-link">PROJECTS / ผลงาน</a>
+        <a href="#mission" class="mobile-link">MISSION / เป้าหมาย</a>
+        <a href="#contact" class="mobile-link">CONTACT / ติดต่อ</a>
+
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- =========================================================
+       HERO
+  ========================================================= -->
+
+  <main id="home" class="pt-24">
+
+    <section
+      class="relative min-h-[calc(100vh-96px)] blueprint-grid overflow-hidden"
+    >
+
+      <!-- Decorative Shapes -->
+
+      <div
+        class="absolute -top-20 -left-20 w-72 h-72 bg-cyberRed rounded-full border-8 border-black opacity-90"
+      ></div>
+
+      <div
+        class="absolute top-24 right-[-70px] w-64 h-64 bg-cyberYellow rounded-full border-8 border-black"
+      ></div>
+
+      <div
+        class="absolute bottom-10 left-[35%] w-40 h-40 bg-hotPink rotate-12 border-8 border-black float-slow"
+      ></div>
+
+      <div
+        class="absolute bottom-20 right-[20%] w-28 h-28 bg-acid rounded-full border-8 border-black float"
+      ></div>
+
+
+      <div class="relative z-10 max-w-7xl mx-auto px-5 py-16 lg:py-24">
+
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+          <!-- Hero Text -->
+
+          <div class="lg:col-span-7 reveal">
+
+            <div class="inline-flex items-center gap-2 mb-7">
+
+              <span
+                class="bg-black text-acid border-4 border-black px-4 py-2 font-cyber text-xs"
+              >
+                SYSTEM_READY
+              </span>
+
+              <span
+                class="bg-cyberYellow border-4 border-black px-4 py-2 font-bold text-xs"
+              >
+                M.3 / 2026
+              </span>
+
+            </div>
+
+
+            <p class="font-cyber font-bold text-sm tracking-[0.25em] mb-5">
+              FUTURE ENGINEER PORTFOLIO
+            </p>
+
+
+            <h1
+              class="hero-title font-display font-black tracking-[-0.06em] text-[6rem] sm:text-[8rem] lg:text-[9rem] leading-[0.78] mb-8"
+            >
+
+              <span
+                class="glitch"
+                data-text="CRATE"
+              >
+                CRATE
+              </span>
+
+              <br>
+
+              <span class="text-cyberBlue">
+                THE
+              </span>
+
+              <br>
+
+              <span
+                class="text-cyberRed"
+              >
+                FUTURE.
+              </span>
+
+            </h1>
+
+
+            <div class="max-w-xl text-lg sm:text-xl font-medium leading-relaxed mb-8">
+
+              <p class="mb-3">
+                สวัสดีค่ะ ดิฉันคือ
+                <strong>[ด.ญ.อรพิชฌาม์ ลองคำ]</strong>
+              </p>
+
+              <p>
+                นักเรียนชั้น ม.3 ผู้มีความมุ่งมั่น
+                <span class="bg-acid px-2 font-bold">
+                  ที่จะศึกษาต่อระดับชั้นมัธยมศึกษาปีที่ 4
+                </span>
+                วิทยาศาสตร์จุฬาภรณราชวิทยาลัย และ โรงเรียนอื่น ๆ อีกมากมาย
+              </p>
+
+            </div>
+
+
+            <!-- CTA -->
+
+            <div class="flex flex-wrap gap-5">
+
+              <a
+                href="#projects"
+                class="cyber-btn inline-flex items-center gap-3 bg-cyberBlue text-white px-7 py-4 text-lg"
+              >
+                VIEW PROJECTS
+                <span class="text-2xl">→</span>
+              </a>
+
+              <a
+                href="#about"
+                class="cyber-btn inline-flex items-center gap-3 bg-cyberYellow px-7 py-4 text-lg"
+              >
+                WHO AM I?
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <!-- Hero Profile -->
+
+          <div class="lg:col-span-5 reveal">
+
+            <div class="relative max-w-md mx-auto">
+
+              <!-- Coordinate -->
+
+              <div
+                class="absolute -top-7 -right-3 z-20 bg-white border-4 border-black px-4 py-2 font-cyber text-[10px] rotate-3"
+              >
+                X: 15.123<br>
+                Y: 100.123
+              </div>
+
+
+              <!-- Main Profile -->
+
+              <div
+                class="relative bg-cyberBlue border-8 border-black p-5 shadow-[14px_14px_0_#000]"
+              >
+
+                <div class="bg-white border-4 border-black p-3">
+
+                  <img
+                    src="https://placehold.co/700x800/FFE600/000000?text=YOUR+PHOTO"
+                    alt="รูปโปรไฟล์นักเรียน"
+                    class="w-full aspect-[4/5] object-cover border-4 border-black"
+                  >
+
+                </div>
+
+
+                <!-- Info -->
+
+                <div class="mt-5 grid grid-cols-2 gap-3">
+
+                  <div class="bg-cyberYellow border-4 border-black p-3">
+                    <div class="font-cyber text-[9px]">
+                      STATUS
+                    </div>
+                    <strong>STUDENT</strong>
+                  </div>
+
+                  <div class="bg-acid border-4 border-black p-3">
+                    <div class="font-cyber text-[9px]">
+                      LEVEL
+                    </div>
+                    <strong>M.3</strong>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- Sticker -->
+
+              <div
+                class="sticker absolute -bottom-8 -left-8 z-20 bg-hotPink px-5 py-4 rotate-[-8deg] float"
+              >
+                ★ FUTURE<br>
+                ENGINEER ★
+              </div>
+
+
+              <!-- Sticker -->
+
+              <div
+                class="sticker absolute top-24 -right-12 z-20 hidden sm:block bg-acid px-4 py-3 rotate-[10deg] font-cyber text-xs"
+              >
+                BUILD<br>
+                SOMETHING<br>
+                GREAT!
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         MARQUEE
+    ========================================================= -->
+
+    <div class="marquee bg-cyberYellow py-4 font-display font-black text-xl">
+
+      <div class="marquee-track">
+
+        CIVIL ENGINEERING ★ STEM ★ DESIGN ★ STRUCTURE ★
+        PROBLEM SOLVING ★ BUILD THE FUTURE ★
+        CIVIL ENGINEERING ★ STEM ★ DESIGN ★ STRUCTURE ★
+
+      </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         ABOUT
+    ========================================================= -->
+
+    <section
+      id="about"
+      class="py-24 bg-white"
+    >
+
+      <div class="max-w-7xl mx-auto px-5">
+
+        <div class="reveal mb-14">
+
+          <p class="font-cyber text-sm font-bold text-cyberBlue mb-3">
+            SECTION_01
+          </p>
+
+          <h2
+            class="font-display font-black text-5xl sm:text-7xl tracking-tight"
+          >
+            WHO AM I<span class="text-cyberRed">?</span>
+          </h2>
+
+        </div>
+
+
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+
+          <!-- About Image -->
+
+          <div class="lg:col-span-5 reveal">
+
+            <div class="bg-cyberRed border-8 border-black p-5 shadow-[12px_12px_0_#0047FF]">
+
+              <img
+                src="https://placehold.co/700x500/B6FF00/000000?text=ENGINEERING+LIFE"
+                alt="ภาพกิจกรรมด้านวิศวกรรม"
+                class="w-full border-4 border-black"
+              >
+
+            </div>
+
+          </div>
+
+
+          <!-- About Text -->
+
+          <div class="lg:col-span-7 reveal">
+
+            <div
+              class="bg-cyberYellow border-4 border-black p-7 sm:p-10 shadow-[10px_10px_0_#000]"
+            >
+
+              <p class="text-xl sm:text-2xl font-bold leading-relaxed mb-6">
+
+                ผม/หนูเป็นนักเรียนชั้น ม.3 ที่สนใจ
+                <span class="underline decoration-4">
+                  วิทยาศาสตร์ คณิตศาสตร์ และการออกแบบ
+                </span>
+
+                โดยเฉพาะการนำความรู้เหล่านี้มาสร้างสิ่งของและแก้ปัญหาที่เกิดขึ้นจริง
+
+              </p>
+
+
+              <p class="text-lg leading-relaxed mb-6">
+
+                ความสนใจด้านวิศวกรรมโยธาเริ่มต้นจากความสงสัยว่า
+                “อาคาร สะพาน และโครงสร้างขนาดใหญ่สามารถรับน้ำหนักได้อย่างไร?”
+                จากคำถามเล็ก ๆ นี้ทำให้เริ่มสนใจเรื่องโครงสร้าง วัสดุ
+                การออกแบบ และการคำนวณมากขึ้น
+
+              </p>
+
+
+              <p class="text-lg leading-relaxed font-bold">
+
+                เป้าหมายของผม/หนูคือการเรียนต่อสายเตรียมวิศวกรรมศาสตร์
+                และพัฒนาตัวเองไปสู่การเป็น
+                <span class="bg-acid px-2">
+                  วิศวกรโยธาในอนาคต
+                </span>
+
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Student Data -->
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-16">
+
+          <div class="reveal bg-cyberBlue text-white border-4 border-black p-6 shadow-[7px_7px_0_#000]">
+            <p class="font-cyber text-xs">NAME</p>
+            <p class="text-xl font-black mt-2">[ชื่อนักเรียน]</p>
+          </div>
+
+          <div class="reveal bg-cyberRed text-white border-4 border-black p-6 shadow-[7px_7px_0_#000]">
+            <p class="font-cyber text-xs">AGE</p>
+            <p class="text-xl font-black mt-2">15 YEARS</p>
+          </div>
+
+          <div class="reveal bg-acid border-4 border-black p-6 shadow-[7px_7px_0_#000]">
+            <p class="font-cyber text-xs">LEVEL</p>
+            <p class="text-xl font-black mt-2">M.3</p>
+          </div>
+
+          <div class="reveal bg-hotPink border-4 border-black p-6 shadow-[7px_7px_0_#000]">
+            <p class="font-cyber text-xs">FIELD</p>
+            <p class="text-xl font-black mt-2">CIVIL ENG.</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         SKILLS
+    ========================================================= -->
+
+    <section
+      id="skills"
+      class="py-24 bg-cyberBlue text-white blueprint-grid-dark"
+    >
+
+      <div class="max-w-7xl mx-auto px-5">
+
+        <div class="reveal mb-14">
+
+          <p class="font-cyber text-sm text-acid font-bold mb-3">
+            SECTION_02
+          </p>
+
+          <h2 class="font-display font-black text-5xl sm:text-7xl">
+            MY SKILLS<span class="text-cyberYellow">.</span>
+          </h2>
+
+        </div>
+
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+
+          <!-- Skill 1 -->
+
+          <div class="reveal bg-white text-black border-4 border-black p-6 shadow-[8px_8px_0_#B6FF00]">
+
+            <div class="flex justify-between items-center mb-5">
+
+              <h3 class="text-2xl font-black">
+                MATHEMATICS
+              </h3>
+
+              <span class="bg-cyberRed text-white px-3 py-1 font-cyber text-xs">
+                85%
+              </span>
+
+            </div>
+
+            <div class="h-6 border-4 border-black bg-gray-200">
+              <div
+                class="skill-progress h-full bg-cyberRed"
+                data-width="85%"
+              ></div>
+            </div>
+
+          </div>
+
+
+          <!-- Skill 2 -->
+
+          <div class="reveal bg-cyberYellow text-black border-4 border-black p-6 shadow-[8px_8px_0_#000]">
+
+            <div class="flex justify-between items-center mb-5">
+
+              <h3 class="text-2xl font-black">
+                PHYSICS
+              </h3>
+
+              <span class="bg-black text-white px-3 py-1 font-cyber text-xs">
+                75%
+              </span>
+
+            </div>
+
+            <div class="h-6 border-4 border-black bg-white">
+              <div
+                class="skill-progress h-full bg-cyberBlue"
+                data-width="75%"
+              ></div>
+            </div>
+
+          </div>
+
+
+          <!-- Skill 3 -->
+
+          <div class="reveal bg-acid text-black border-4 border-black p-6 shadow-[8px_8px_0_#000]">
+
+            <div class="flex justify-between items-center mb-5">
+
+              <h3 class="text-2xl font-black">
+                SKETCHUP
+              </h3>
+
+              <span class="bg-black text-acid px-3 py-1 font-cyber text-xs">
+                75%
+              </span>
+
+            </div>
+
+            <div class="h-6 border-4 border-black bg-white">
+              <div
+                class="skill-progress h-full bg-hotPink"
+                data-width="75%"
+              ></div>
+            </div>
+
+          </div>
+
+
+          <!-- Skill 4 -->
+
+          <div class="reveal bg-hotPink text-black border-4 border-black p-6 shadow-[8px_8px_0_#000]">
+
+            <div class="flex justify-between items-center mb-5">
+
+              <h3 class="text-2xl font-black">
+                AUTOCAD
+              </h3>
+
+              <span class="bg-black text-white px-3 py-1 font-cyber text-xs">
+                70%
+              </span>
+
+            </div>
+
+            <div class="h-6 border-4 border-black bg-white">
+              <div
+                class="skill-progress h-full bg-cyberBlue"
+                data-width="70%"
+              ></div>
+            </div>
+
+          </div>
+
+
+          <!-- Skill 5 -->
+
+          <div class="reveal bg-cyan text-black border-4 border-black p-6 shadow-[8px_8px_0_#000]">
+
+            <div class="flex justify-between items-center mb-5">
+
+              <h3 class="text-2xl font-black">
+                PROBLEM SOLVING
+              </h3>
+
+              <span class="bg-black text-white px-3 py-1 font-cyber text-xs">
+                85%
+              </span>
+
+            </div>
+
+            <div class="h-6 border-4 border-black bg-white">
+              <div
+                class="skill-progress h-full bg-cyberRed"
+                data-width="85%"
+              ></div>
+            </div>
+
+          </div>
+
+
+          <!-- Skill 6 -->
+
+          <div class="reveal bg-white text-black border-4 border-black p-6 shadow-[8px_8px_0_#FFE600]">
+
+            <div class="flex justify-between items-center mb-5">
+
+              <h3 class="text-2xl font-black">
+                TEAMWORK
+              </h3>
+
+              <span class="bg-acid px-3 py-1 font-cyber text-xs">
+                90%
+              </span>
+
+            </div>
+
+            <div class="h-6 border-4 border-black bg-gray-200">
+              <div
+                class="skill-progress h-full bg-acid"
+                data-width="90%"
+              ></div>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Skill Tags -->
+
+        <div class="reveal mt-12 flex flex-wrap gap-3">
+
+          <span class="bg-cyberRed px-5 py-3 border-4 border-black font-bold">
+            STEM
+          </span>
+
+          <span class="bg-cyberYellow text-black px-5 py-3 border-4 border-black font-bold">
+            ENGINEERING
+          </span>
+
+          <span class="bg-acid text-black px-5 py-3 border-4 border-black font-bold">
+            DESIGN
+          </span>
+
+          <span class="bg-hotPink text-black px-5 py-3 border-4 border-black font-bold">
+            CREATIVE
+          </span>
+
+          <span class="bg-white text-black px-5 py-3 border-4 border-black font-bold">
+            TEAMWORK
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         PROJECTS
+    ========================================================= -->
+
+    <section
+      id="projects"
+      class="py-24 bg-cyberYellow"
+    >
+
+      <div class="max-w-7xl mx-auto px-5">
+
+        <div class="reveal mb-14">
+
+          <p class="font-cyber text-sm font-bold text-cyberBlue mb-3">
+            SECTION_03
+          </p>
+
+          <h2 class="font-display font-black text-5xl sm:text-7xl">
+            PROJECT<br>
+            <span class="text-cyberRed">ARCHIVE.</span>
+          </h2>
+
+        </div>
+
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+
+          <!-- PROJECT 01 -->
+
+          <article class="project-card reveal bg-white border-4 border-black shadow-[8px_8px_0_#000]">
+
+            <img
+              src="https://placehold.co/700x450/FF003C/FFFFFF?text=PROJECT+001"
+              alt="โครงงานสะพานไม้ไอติม"
+              class="w-full aspect-video object-cover border-b-4 border-black"
+            >
+
+            <div class="p-6">
+
+              <div class="flex justify-between mb-4">
+
+                <span class="font-cyber text-xs">
+                  PROJECT_001
+                </span>
+
+                <span class="bg-acid px-2 font-bold text-xs">
+                  2026
+                </span>
+
+              </div>
+
+              <h3 class="text-2xl font-black mb-3">
+                POPSICLE STICK BRIDGE
+              </h3>
+
+              <p class="text-gray-700 mb-5">
+                ออกแบบและสร้างสะพานจากไม้ไอติม
+                ทดลองรับน้ำหนักและวิเคราะห์จุดที่โครงสร้างรับแรงมากที่สุด
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-cyberRed text-white px-2 py-1 text-xs font-bold">BRIDGE</span>
+                <span class="bg-cyberBlue text-white px-2 py-1 text-xs font-bold">STEM</span>
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- PROJECT 02 -->
+
+          <article class="project-card reveal bg-cyberBlue text-white border-4 border-black shadow-[8px_8px_0_#000]">
+
+            <img
+              src="https://placehold.co/700x450/0047FF/FFFFFF?text=PROJECT+002"
+              alt="กิจกรรม STEM Engineering Challenge"
+              class="w-full aspect-video object-cover border-b-4 border-black"
+            >
+
+            <div class="p-6">
+
+              <div class="flex justify-between mb-4">
+                <span class="font-cyber text-xs">PROJECT_002</span>
+                <span class="bg-cyberYellow text-black px-2 font-bold text-xs">2026</span>
+              </div>
+
+              <h3 class="text-2xl font-black mb-3">
+                STEM ENGINEERING CHALLENGE
+              </h3>
+
+              <p class="text-blue-100 mb-5">
+                ทำงานร่วมกับเพื่อนเพื่อออกแบบสิ่งประดิษฐ์
+                ภายใต้ข้อจำกัดด้านเวลา วัสดุ และงบประมาณ
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-acid text-black px-2 py-1 text-xs font-bold">STEM</span>
+                <span class="bg-cyberRed px-2 py-1 text-xs font-bold">TEAM</span>
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- PROJECT 03 -->
+
+          <article class="project-card reveal bg-acid border-4 border-black shadow-[8px_8px_0_#000]">
+
+            <img
+              src="https://placehold.co/700x450/B6FF00/000000?text=PROJECT+003"
+              alt="โมเดลบ้าน"
+              class="w-full aspect-video object-cover border-b-4 border-black"
+            >
+
+            <div class="p-6">
+
+              <div class="flex justify-between mb-4">
+                <span class="font-cyber text-xs">PROJECT_003</span>
+                <span class="bg-black text-white px-2 font-bold text-xs">2026</span>
+              </div>
+
+              <h3 class="text-2xl font-black mb-3">
+                HOUSE STRUCTURE MODEL
+              </h3>
+
+              <p class="mb-5">
+                สร้างโมเดลบ้านเพื่อศึกษาโครงสร้าง
+                การจัดวางพื้นที่ และแนวคิดการออกแบบอาคาร
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-black text-white px-2 py-1 text-xs font-bold">MODEL</span>
+                <span class="bg-hotPink px-2 py-1 text-xs font-bold">DESIGN</span>
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- PROJECT 04 -->
+
+          <article class="project-card reveal bg-hotPink border-4 border-black shadow-[8px_8px_0_#000]">
+
+            <img
+              src="https://placehold.co/700x450/FF3DF2/000000?text=PROJECT+004"
+              alt="การออกแบบอาคารด้วย SketchUp"
+              class="w-full aspect-video object-cover border-b-4 border-black"
+            >
+
+            <div class="p-6">
+
+              <div class="flex justify-between mb-4">
+                <span class="font-cyber text-xs">PROJECT_004</span>
+                <span class="bg-white px-2 font-bold text-xs">2026</span>
+              </div>
+
+              <h3 class="text-2xl font-black mb-3">
+                SKETCHUP BUILDING
+              </h3>
+
+              <p class="mb-5">
+                ฝึกสร้างแบบจำลองอาคารสามมิติ
+                เพื่อพัฒนาความเข้าใจด้านพื้นที่และรูปทรง
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-cyberBlue text-white px-2 py-1 text-xs font-bold">3D</span>
+                <span class="bg-black text-white px-2 py-1 text-xs font-bold">SKETCHUP</span>
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- PROJECT 05 -->
+
+          <article class="project-card reveal bg-white border-4 border-black shadow-[8px_8px_0_#000]">
+
+            <img
+              src="https://placehold.co/700x450/00E5FF/000000?text=PROJECT+005"
+              alt="กิจกรรมค่ายวิทยาศาสตร์"
+              class="w-full aspect-video object-cover border-b-4 border-black"
+            >
+
+            <div class="p-6">
+
+              <div class="flex justify-between mb-4">
+                <span class="font-cyber text-xs">PROJECT_005</span>
+                <span class="bg-cyberRed text-white px-2 font-bold text-xs">2025</span>
+              </div>
+
+              <h3 class="text-2xl font-black mb-3">
+                SCIENCE CAMP
+              </h3>
+
+              <p class="mb-5">
+                เข้าร่วมกิจกรรมทดลองทางวิทยาศาสตร์
+                และเรียนรู้กระบวนการคิดแบบนักวิทยาศาสตร์
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-cyan px-2 py-1 text-xs font-bold">SCIENCE</span>
+                <span class="bg-cyberYellow px-2 py-1 text-xs font-bold">STEM</span>
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- PROJECT 06 -->
+
+          <article class="project-card reveal bg-cyberRed text-white border-4 border-black shadow-[8px_8px_0_#000]">
+
+            <img
+              src="https://placehold.co/700x450/FF003C/FFFFFF?text=PROJECT+006"
+              alt="การทดลองรับน้ำหนักวัสดุ"
+              class="w-full aspect-video object-cover border-b-4 border-black"
+            >
+
+            <div class="p-6">
+
+              <div class="flex justify-between mb-4">
+                <span class="font-cyber text-xs">PROJECT_006</span>
+                <span class="bg-acid text-black px-2 font-bold text-xs">2026</span>
+              </div>
+
+              <h3 class="text-2xl font-black mb-3">
+                MATERIAL LOAD TEST
+              </h3>
+
+              <p class="text-red-100 mb-5">
+                ทดลองเปรียบเทียบความสามารถในการรับน้ำหนัก
+                ของวัสดุหลายรูปแบบและบันทึกผลการทดลอง
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-black px-2 py-1 text-xs font-bold">MATERIAL</span>
+                <span class="bg-cyberYellow text-black px-2 py-1 text-xs font-bold">TEST</span>
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- PROJECT 07 -->
+
+          <article class="project-card reveal bg-cyberBlue text-white border-4 border-black shadow-[8px_8px_0_#000]">
+
+            <img
+              src="https://placehold.co/700x450/0047FF/FFFFFF?text=PROJECT+007"
+              alt="การแข่งขันคณิตศาสตร์"
+              class="w-full aspect-video object-cover border-b-4 border-black"
+            >
+
+            <div class="p-6">
+
+              <div class="flex justify-between mb-4">
+                <span class="font-cyber text-xs">PROJECT_007</span>
+                <span class="bg-cyberYellow text-black px-2 font-bold text-xs">2025</span>
+              </div>
+
+              <h3 class="text-2xl font-black mb-3">
+                MATHEMATICS COMPETITION
+              </h3>
+
+              <p class="text-blue-100 mb-5">
+                ฝึกแก้โจทย์คณิตศาสตร์เชิงวิเคราะห์
+                และพัฒนาการคิดอย่างเป็นระบบ
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-acid text-black px-2 py-1 text-xs font-bold">MATH</span>
+                <span class="bg-hotPink text-black px-2 py-1 text-xs font-bold">LOGIC</span>
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- PROJECT 08 -->
+
+          <article class="project-card reveal bg-cyberYellow border-4 border-black shadow-[8px_8px_0_#000]">
+
+            <img
+              src="https://placehold.co/700x450/FFE600/000000?text=PROJECT+008"
+              alt="กิจกรรมจิตอาสา"
+              class="w-full aspect-video object-cover border-b-4 border-black"
+            >
+
+            <div class="p-6">
+
+              <div class="flex justify-between mb-4">
+                <span class="font-cyber text-xs">PROJECT_008</span>
+                <span class="bg-cyberRed text-white px-2 font-bold text-xs">2025</span>
+              </div>
+
+              <h3 class="text-2xl font-black mb-3">
+                COMMUNITY VOLUNTEER
+              </h3>
+
+              <p class="mb-5">
+                เข้าร่วมกิจกรรมจิตอาสาและทำงานร่วมกับชุมชน
+                เพื่อฝึกความรับผิดชอบและการทำงานเป็นทีม
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-cyberBlue text-white px-2 py-1 text-xs font-bold">TEAM</span>
+                <span class="bg-acid px-2 py-1 text-xs font-bold">SOCIAL</span>
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- PROJECT 09 -->
+
+          <article class="project-card reveal bg-white border-4 border-black shadow-[8px_8px_0_#000]">
+
+            <img
+              src="https://placehold.co/700x450/B6FF00/000000?text=PROJECT+009"
+              alt="การออกแบบสะพานจำลอง"
+              class="w-full aspect-video object-cover border-b-4 border-black"
+            >
+
+            <div class="p-6">
+
+              <div class="flex justify-between mb-4">
+                <span class="font-cyber text-xs">PROJECT_009</span>
+                <span class="bg-cyberBlue text-white px-2 font-bold text-xs">2026</span>
+              </div>
+
+              <h3 class="text-2xl font-black mb-3">
+                MINI BRIDGE DESIGN
+              </h3>
+
+              <p class="mb-5">
+                ออกแบบสะพานจำลองโดยคำนึงถึงความแข็งแรง
+                น้ำหนัก และการใช้วัสดุอย่างคุ้มค่า
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-cyberRed text-white px-2 py-1 text-xs font-bold">BRIDGE</span>
+                <span class="bg-acid px-2 py-1 text-xs font-bold">DESIGN</span>
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- PROJECT 10 -->
+
+          <article class="project-card reveal bg-black text-white border-4 border-black shadow-[8px_8px_0_#FF3DF2] md:col-span-2 lg:col-span-1">
+
+            <img
+              src="https://placehold.co/700x450/080808/B6FF00?text=PROJECT+010"
+              alt="งานวิจัยเกี่ยวกับวิศวกรรมโยธา"
+              class="w-full aspect-video object-cover border-b-4 border-black"
+            >
+
+            <div class="p-6">
+
+              <div class="flex justify-between mb-4">
+                <span class="font-cyber text-xs text-acid">PROJECT_010</span>
+                <span class="bg-hotPink text-black px-2 font-bold text-xs">2026</span>
+              </div>
+
+              <h3 class="text-2xl font-black mb-3">
+                FUTURE CIVIL ENGINEER
+              </h3>
+
+              <p class="text-gray-300 mb-5">
+                ศึกษาเส้นทางอาชีพวิศวกรโยธา
+                รวมถึงความรู้ ทักษะ และการเตรียมตัวสำหรับการเรียนต่อ
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-acid text-black px-2 py-1 text-xs font-bold">FUTURE</span>
+                <span class="bg-cyberBlue px-2 py-1 text-xs font-bold">CIVIL</span>
+              </div>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         MISSION / FUTURE GOAL
+    ========================================================= -->
+
+    <section
+      id="mission"
+      class="py-24 bg-white blueprint-grid"
+    >
+
+      <div class="max-w-7xl mx-auto px-5">
+
+        <div class="reveal mb-14">
+
+          <p class="font-cyber text-sm font-bold text-cyberRed mb-3">
+            SECTION_04
+          </p>
+
+          <h2 class="font-display font-black text-5xl sm:text-7xl">
+            MY <span class="text-cyberBlue">MISSION.</span>
+          </h2>
+
+        </div>
+
+
+        <!-- Timeline -->
+
+        <div class="space-y-5">
+
+
+          <div class="reveal flex flex-col md:flex-row items-stretch gap-5">
+
+            <div class="md:w-32 bg-cyberRed text-white border-4 border-black p-6 flex items-center justify-center font-cyber font-black">
+              M.3
+            </div>
+
+            <div class="flex-1 bg-white border-4 border-black p-6 shadow-[7px_7px_0_#000]">
+              <h3 class="text-2xl font-black">
+                BUILD THE FOUNDATION
+              </h3>
+              <p class="mt-2">
+                พัฒนาคณิตศาสตร์ วิทยาศาสตร์ ภาษาอังกฤษ
+                และทักษะการคิดวิเคราะห์
+              </p>
+            </div>
+
+          </div>
+
+
+          <div class="reveal flex flex-col md:flex-row items-stretch gap-5">
+
+            <div class="md:w-32 bg-cyberYellow border-4 border-black p-6 flex items-center justify-center font-cyber font-black">
+              M.4
+            </div>
+
+            <div class="flex-1 bg-white border-4 border-black p-6 shadow-[7px_7px_0_#000]">
+              <h3 class="text-2xl font-black">
+                PRE-ENGINEERING
+              </h3>
+              <p class="mt-2">
+                เข้าสู่แผนการเรียนเตรียมวิศวกรรมศาสตร์
+                และเรียนรู้พื้นฐานวิศวกรรมอย่างจริงจัง
+              </p>
+            </div>
+
+          </div>
+
+
+          <div class="reveal flex flex-col md:flex-row items-stretch gap-5">
+
+            <div class="md:w-32 bg-cyberBlue text-white border-4 border-black p-6 flex items-center justify-center font-cyber font-black">
+              UNI
+            </div>
+
+            <div class="flex-1 bg-white border-4 border-black p-6 shadow-[7px_7px_0_#000]">
+              <h3 class="text-2xl font-black">
+                ENGINEERING UNIVERSITY
+              </h3>
+              <p class="mt-2">
+                ศึกษาต่อด้านวิศวกรรมโยธา
+                และพัฒนาความเชี่ยวชาญด้านโครงสร้าง
+              </p>
+            </div>
+
+          </div>
+
+
+          <div class="reveal flex flex-col md:flex-row items-stretch gap-5">
+
+            <div class="md:w-32 bg-acid border-4 border-black p-6 flex items-center justify-center font-cyber font-black">
+              CE
+            </div>
+
+            <div class="flex-1 bg-black text-white border-4 border-black p-6 shadow-[7px_7px_0_#FF3DF2]">
+              <h3 class="text-2xl font-black text-acid">
+                CIVIL ENGINEER
+              </h3>
+              <p class="mt-2 text-gray-300">
+                ใช้ความรู้ด้านวิศวกรรมเพื่อออกแบบ
+                และสร้างสิ่งที่เป็นประโยชน์ต่อผู้คนและสังคม
+              </p>
+            </div>
+
+          </div>
+
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         TERMINAL
+    ========================================================= -->
+
+    <section class="py-24 bg-cyberRed">
+
+      <div class="max-w-5xl mx-auto px-5">
+
+        <div class="terminal reveal bg-cyberBlack border-4 border-black p-5 sm:p-8 text-acid font-mono">
+
+          <!-- Terminal Header -->
+
+          <div class="flex items-center gap-2 border-b border-acid/30 pb-4 mb-6">
+
+            <span class="w-4 h-4 rounded-full bg-cyberRed"></span>
+            <span class="w-4 h-4 rounded-full bg-cyberYellow"></span>
+            <span class="w-4 h-4 rounded-full bg-acid"></span>
+
+            <span class="ml-3 text-xs text-gray-400 font-cyber">
+              student_terminal.exe
+            </span>
+
+          </div>
+
+
+          <!-- Terminal Text -->
+
+          <div class="space-y-2 text-sm sm:text-base">
+
+            <div class="terminal-line">
+              &gt; booting student_profile...
+            </div>
+
+            <div class="terminal-line">
+              &gt; loading engineering_skills...
+            </div>
+
+            <div class="terminal-line">
+              &gt; checking motivation...
+            </div>
+
+            <div class="terminal-line text-cyberYellow">
+              &gt; status: READY
+            </div>
+
+            <div class="terminal-line mt-5">
+              &gt; future_goal:
+            </div>
+
+            <div class="terminal-line text-white text-lg sm:text-2xl font-bold">
+              &gt; CIVIL_ENGINEERING
+            </div>
+
+            <div class="terminal-line mt-5">
+              &gt; system_message:
+            </div>
+
+            <div class="terminal-line text-hotPink text-lg sm:text-2xl font-bold">
+              &gt; BUILD SOMETHING THAT MATTERS.
+            </div>
+
+            <div class="mt-5">
+              &gt; <span class="cursor"></span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         CONTACT
+    ========================================================= -->
+
+    <section
+      id="contact"
+      class="relative py-24 bg-cyberBlue text-white overflow-hidden"
+    >
+
+      <div class="absolute top-10 right-10 w-48 h-48 bg-cyberYellow rounded-full border-8 border-black float"></div>
+
+      <div class="absolute bottom-10 left-10 w-32 h-32 bg-acid rotate-12 border-8 border-black float-slow"></div>
+
+
+      <div class="relative z-10 max-w-7xl mx-auto px-5">
+
+        <div class="reveal mb-14">
+
+          <p class="font-cyber text-sm text-acid font-bold mb-3">
+            SECTION_05
+          </p>
+
+          <h2 class="font-display font-black text-6xl sm:text-8xl leading-[0.85]">
+
+            LET'S<br>
+
+            <span class="text-cyberYellow">
+              BUILD
+            </span><br>
+
+            THE<br>
+
+            <span class="text-cyberRed">
+              FUTURE.
+            </span>
+
+          </h2>
+
+        </div>
+
+
+        <div class="grid md:grid-cols-2 gap-8">
+
+
+          <!-- Contact Info -->
+
+          <div class="reveal space-y-5">
+
+            <div class="bg-white text-black border-4 border-black p-6 shadow-[8px_8px_0_#000]">
+
+              <p class="font-cyber text-xs">
+                EMAIL
+              </p>
+
+              <p class="text-xl font-black mt-2 break-all">
+                student@example.com
+              </p>
+
+            </div>
+
+
+            <div class="bg-cyberYellow text-black border-4 border-black p-6 shadow-[8px_8px_0_#000]">
+
+              <p class="font-cyber text-xs">
+                PHONE
+              </p>
+
+              <p class="text-xl font-black mt-2">
+                08X-XXX-XXXX
+              </p>
+
+            </div>
+
+
+            <div class="bg-acid text-black border-4 border-black p-6 shadow-[8px_8px_0_#000]">
+
+              <p class="font-cyber text-xs">
+                GITHUB
+              </p>
+
+              <p class="text-xl font-black mt-2">
+                github.com/username
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <!-- Contact Message -->
+
+          <div class="reveal bg-cyberRed border-4 border-black p-8 shadow-[10px_10px_0_#000]">
+
+            <p class="font-cyber text-xs mb-5">
+              TRANSMISSION_MESSAGE
+            </p>
+
+            <p class="text-2xl sm:text-3xl font-black leading-tight">
+              “Every great structure begins with a strong foundation.”
+            </p>
+
+            <div class="mt-8 border-t-4 border-black pt-6 text-black">
+
+              <p class="font-bold">
+                ขอบคุณคณะกรรมการที่เข้ามาชม Portfolio
+              </p>
+
+              <p class="mt-3">
+                ผม/หนูพร้อมเรียนรู้ พร้อมพัฒนา
+                และพร้อมสร้างอนาคตไปกับวิศวกรรม
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================= -->
+
+    <footer class="bg-black text-white border-t-8 border-acid">
+
+      <div class="max-w-7xl mx-auto px-5 py-10">
+
+        <div class="flex flex-col md:flex-row justify-between gap-6">
+
+          <div>
+
+            <div class="font-display font-black text-2xl">
+              [NAME] // CE
+            </div>
+
+            <p class="text-gray-400 mt-2">
+              Future Civil Engineering Student
+            </p>
+
+          </div>
+
+
+          <div class="font-cyber text-xs text-acid">
+
+            SYSTEM STATUS<br>
+
+            <span class="text-white">
+              ● ONLINE / 2026
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="border-t border-gray-700 mt-8 pt-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-gray-400">
+
+          <p>
+            © 2026 [ชื่อนักเรียน]. All Rights Reserved.
+          </p>
+
+          <p>
+            DESIGNED FOR THE FUTURE.
+          </p>
+
+        </div>
+
+      </div>
+
+    </footer>
+
+  </main>
+
+
+  <!-- =========================================================
+       JAVASCRIPT
+  ========================================================= -->
+
+  <script>
+
+    /* =========================================================
+       MOBILE MENU
+    ========================================================= */
+
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+
+
+    /* Close Mobile Menu */
+
+    document.querySelectorAll(".mobile-link").forEach(link => {
+
+      link.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+      });
+
+    });
+
+
+    /* =========================================================
+       SCROLL REVEAL
+    ========================================================= */
+
+    const revealElements = document.querySelectorAll(".reveal");
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+
+        entries.forEach(entry => {
+
+          if (entry.isIntersecting) {
+
+            entry.target.classList.add("active");
+
+          }
+
+        });
+
+      },
+      {
+        threshold: 0.12
+      }
+    );
+
+
+    revealElements.forEach(element => {
+      revealObserver.observe(element);
+    });
+
+
+    /* =========================================================
+       SKILL BAR ANIMATION
+    ========================================================= */
+
+    const skillBars = document.querySelectorAll(".skill-progress");
+
+    const skillObserver = new IntersectionObserver(
+      (entries) => {
+
+        entries.forEach(entry => {
+
+          if (entry.isIntersecting) {
+
+            const bar = entry.target;
+            const width = bar.getAttribute("data-width");
+
+            bar.style.width = width;
+
+            skillObserver.unobserve(bar);
+
+          }
+
+        });
+
+      },
+      {
+        threshold: 0.4
+      }
+    );
+
+
+    skillBars.forEach(bar => {
+      skillObserver.observe(bar);
+    });
+
+
+    /* =========================================================
+       NAVBAR BACKGROUND ON SCROLL
+    ========================================================= */
+
+    const navbar = document.getElementById("navbar");
+
+    window.addEventListener("scroll", () => {
+
+      if (window.scrollY > 50) {
+
+        navbar.classList.add("shadow-[0_5px_0_#000]");
+
+      } else {
+
+        navbar.classList.remove("shadow-[0_5px_0_#000]");
+
+      }
+
+    });
+
+
+    /* =========================================================
+       SIMPLE TERMINAL TYPE EFFECT
+    ========================================================= */
+
+    const terminal = document.querySelector(".terminal");
+
+    if (terminal) {
+
+      terminal.addEventListener("mouseenter", () => {
+
+        terminal.style.transform = "translateY(-4px)";
+        terminal.style.transition = "0.2s ease";
+
+      });
+
+      terminal.addEventListener("mouseleave", () => {
+
+        terminal.style.transform = "translateY(0)";
+
+      });
+
+    }
+
+
+    /* =========================================================
+       PREVENT BROKEN IMAGE LOOK
+    ========================================================= */
+
+    document.querySelectorAll("img").forEach(img => {
+
+      img.addEventListener("error", () => {
+
+        img.src = "https://placehold.co/700x450/080808/B6FF00?text=IMAGE+NOT+FOUND";
+
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>
